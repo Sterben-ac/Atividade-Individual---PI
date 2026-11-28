@@ -4,3 +4,6 @@ node_modules/
 
 # arquivo com a chave secreta (copie o .env.exemplo)
 api/.env
+
+# respostas do Roblox guardadas por 24 horas (gerado pelo servidor)
+api/cache.json

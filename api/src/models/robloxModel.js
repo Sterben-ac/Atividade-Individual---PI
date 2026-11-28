@@ -1,6 +1,43 @@
-let cache = {};
+let fs = require(`fs`);
+let path = require(`path`);
 
-let TEMPO_CACHE = 30 * 60 * 1000;
+let ARQUIVO_CACHE = path.join(__dirname, `..`, `..`, `cache.json`);
+let TEMPO_CACHE = 24 * 60 * 60 * 1000;
+let cache = lerCacheDoArquivo();
+let salvamentoAgendado = false;
+
+function lerCacheDoArquivo() {
+    try {
+        return JSON.parse(fs.readFileSync(ARQUIVO_CACHE, `utf8`));
+    } catch (erro) {
+        return {};
+    }
+}
+
+function agendarSalvamento() {
+    if (salvamentoAgendado) {
+        return;
+    }
+    salvamentoAgendado = true;
+    setTimeout(function () {
+        salvamentoAgendado = false;
+        for (let chave in cache) {
+            if (Date.now() - cache[chave].hora > TEMPO_CACHE) {
+                delete cache[chave];
+            }
+        }
+        fs.writeFile(ARQUIVO_CACHE, JSON.stringify(cache), function () {});
+    }, 5000);
+}
+
+function esquecerUsuario(id) {
+    for (let chave in cache) {
+        if (chave.includes(`/users/${id}/`) || chave.endsWith(`/users/${id}`)) {
+            delete cache[chave];
+        }
+    }
+    agendarSalvamento();
+}
 
 function esperar(milissegundos) {
     return new Promise(function (resolve) {
@@ -42,6 +79,7 @@ async function pedirRoblox(url, corpo, cabecalhosExtras) {
     }
     let dados = await resposta.json();
     cache[chave] = { hora: Date.now(), dados: dados };
+    agendarSalvamento();
     return dados;
 }
 
@@ -486,8 +524,19 @@ async function inventario(id) {
     let vestindo = await tentar(`https://avatar.roblox.com/v1/users/${id}/currently-wearing`, { assetIds: [] });
     let idsVisual = vestindo.assetIds.slice(0, 30);
     let detalhesVisual = await emLotes(idsVisual, pedirDetalhesItem);
-    let roupas = await tentar(`https://avatar.roblox.com/v2/avatar/users/${id}/outfits?page=1&itemsPerPage=24&isEditable=true`, { data: [] });
-    let listaRoupas = roupas.data || [];
+    let listaRoupas = [];
+    let token = ``;
+    for (let pagina = 1; pagina <= 10; pagina++) {
+        let roupas = await tentar(`https://avatar.roblox.com/v2/avatar/users/${id}/outfits?itemsPerPage=24&isEditable=true&paginationToken=${token}`, { data: [], paginationToken: `` });
+        let dados = roupas.data || [];
+        for (let i = 0; i < dados.length; i++) {
+            listaRoupas.push(dados[i]);
+        }
+        token = roupas.paginationToken;
+        if (!token) {
+            break;
+        }
+    }
     let idsRoupas = [];
     for (let i = 0; i < listaRoupas.length; i++) {
         idsRoupas.push(listaRoupas[i].id);
@@ -647,5 +696,6 @@ module.exports = {
     favoritos,
     emblemas,
     inventario,
-    buscar
+    buscar,
+    esquecerUsuario
 };

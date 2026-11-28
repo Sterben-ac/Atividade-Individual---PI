@@ -22,25 +22,15 @@
     <div class="titulo-pagina">
         <p class="sobretitulo">Indicadores</p>
         <h1>Dashboard</h1>
-        <p>Três olhares sobre a jornada: os jogos que me marcaram, a conta do Roblox e o desempenho no quiz.</p>
+        <p>Dois olhares sobre a jornada: a conta do Roblox e o desempenho no quiz.</p>
     </div>
 
     <div class="abas">
-        <button class="aba ativa" id="btn_aba_jornada" onclick="trocarAba('jornada')">Minha jornada</button>
-        <button class="aba" id="btn_aba_conta" onclick="trocarAba('conta')">Conta Roblox</button>
+        <button class="aba ativa" id="btn_aba_conta" onclick="trocarAba('conta')">Conta Roblox</button>
         <button class="aba" id="btn_aba_quiz" onclick="trocarAba('quiz')">Quiz</button>
     </div>
 
-    <div class="conteudo-aba ativo" id="div_aba_jornada">
-        <div class="grade-numeros" id="div_numeros_jornada"></div>
-        <div class="grade-graficos">
-            <section class="painel grafico"><h2>Jogos por gênero</h2><div class="area-grafico"><canvas id="canvas_grafico_generos"></canvas></div></section>
-            <section class="painel grafico"><h2>Minha nota para cada jogo</h2><div class="area-grafico"><canvas id="canvas_grafico_notas"></canvas></div></section>
-            <section class="painel grafico largo"><h2>Ano em que comecei cada jogo</h2><div class="area-grafico"><canvas id="canvas_grafico_anos"></canvas></div></section>
-        </div>
-    </div>
-
-    <div class="conteudo-aba" id="div_aba_conta">
+    <div class="conteudo-aba ativo" id="div_aba_conta">
         <div id="div_conta_sem_id"></div>
         <div class="grade-numeros" id="div_numeros_conta"><p class="carregando">Carregando emblemas...</p></div>
         <div class="grade-graficos">
@@ -72,7 +62,6 @@
 <script src="js/tema.js"></script>
 <script src="js/dados-exemplo.js"></script>
 <script src="js/roblox.js"></script>
-<script src="js/jogos-dados.js"></script>
 <script src="js/quiz-perguntas.js"></script>
 <script src="js/dashboard.js"></script>
 </body>

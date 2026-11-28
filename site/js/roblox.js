@@ -75,6 +75,17 @@ let roblox = {
     }
 };
 
+function atualizarDados(id) {
+    btn_atualizar.innerHTML = `Atualizando...`;
+    fetch(`/roblox/atualizar/${id}`, { method: `POST` })
+        .then(function () {
+            window.location.reload();
+        })
+        .catch(function () {
+            btn_atualizar.innerHTML = `Não foi possível atualizar`;
+        });
+}
+
 function htmlSemId() {
     return `<div class="painel vazio">` +
         `<h2>Vincule sua conta do Roblox</h2>` +
@@ -191,6 +202,6 @@ function htmlProgresso(carregados, total) {
     return `<div class="painel progresso-carga">` +
         `<p>Carregando emblemas: <strong>${formatarNumero(carregados)}</strong> de <strong>${formatarNumero(total)}</strong></p>` +
         `<div class="barra-progresso-carga"><div style="width: ${porcento}%;"></div></div>` +
-        `<p class="texto-cinza">Contas com muitos emblemas demoram alguns minutos na primeira vez. Depois fica guardado por 30 minutos.</p>` +
+        `<p class="texto-cinza">Contas com muitos emblemas demoram alguns minutos na primeira vez. Depois fica guardado por 24 horas.</p>` +
         `</div>`;
 }

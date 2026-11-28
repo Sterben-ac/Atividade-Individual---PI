@@ -27,4 +27,8 @@ router.get(`/buscar`, function (req, res) {
     robloxController.buscar(req, res);
 });
 
+router.post(`/atualizar/:id`, function (req, res) {
+    robloxController.atualizar(req, res);
+});
+
 module.exports = router;

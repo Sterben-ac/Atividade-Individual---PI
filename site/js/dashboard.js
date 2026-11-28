@@ -66,95 +66,6 @@ function valoresDe(objeto, nomes) {
     return valores;
 }
 
-function montarJornada() {
-    let somaNotas = 0;
-    let generos = [];
-    let anosDosJogos = [];
-    let nomesJogos = [];
-    let notasJogos = [];
-    for (let i = 0; i < MEUS_JOGOS.length; i++) {
-        somaNotas += MEUS_JOGOS[i].nota;
-        generos.push(MEUS_JOGOS[i].genero);
-        anosDosJogos.push(MEUS_JOGOS[i].ano);
-        nomesJogos.push(MEUS_JOGOS[i].nome);
-        notasJogos.push(MEUS_JOGOS[i].nota);
-    }
-    let media = somaNotas / MEUS_JOGOS.length;
-
-    let porGenero = contar(generos);
-    let generoFavorito = ``;
-    for (let genero in porGenero) {
-        if (generoFavorito == `` || porGenero[genero] > porGenero[generoFavorito]) {
-            generoFavorito = genero;
-        }
-    }
-
-    let porAno = contar(anosDosJogos);
-    let anos = nomesDe(porAno).sort();
-    let melhorJogo = MEUS_JOGOS[0];
-    for (let i = 1; i < MEUS_JOGOS.length; i++) {
-        if (MEUS_JOGOS[i].nota > melhorJogo.nota) {
-            melhorJogo = MEUS_JOGOS[i];
-        }
-    }
-
-    div_numeros_jornada.innerHTML =
-        cardNumero(MEUS_JOGOS.length, `Jogos que me marcaram`, `entre ${anos[0]} e ${anos[anos.length - 1]}`, true) +
-        cardNumero(media.toLocaleString(`pt-BR`, { maximumFractionDigits: 1 }), `Nota média`, `de 0 a 10`) +
-        cardNumero(generoFavorito, `Gênero favorito`, `${porGenero[generoFavorito]} jogos`) +
-        cardNumero(melhorJogo.nota, `Maior nota`, melhorJogo.nome);
-
-    let nomesGeneros = nomesDe(porGenero);
-    criarGrafico(`canvas_grafico_generos`, {
-        type: `doughnut`,
-        data: {
-            labels: nomesGeneros,
-            datasets: [{ data: valoresDe(porGenero, nomesGeneros), backgroundColor: CORES, borderColor: corCss(`--caixa`), borderWidth: 3 }]
-        },
-        options: { plugins: { legend: { position: `right` } } }
-    });
-
-    criarGrafico(`canvas_grafico_notas`, {
-        type: `bar`,
-        data: {
-            labels: nomesJogos,
-            datasets: [{ label: `Nota`, data: notasJogos, backgroundColor: CORES[0], borderRadius: 4 }]
-        },
-        options: {
-            indexAxis: `y`,
-            plugins: { legend: { display: false } },
-            scales: { x: { min: 0, max: 10 } }
-        }
-    });
-
-    criarGrafico(`canvas_grafico_anos`, {
-        type: `bar`,
-        data: {
-            labels: anos,
-            datasets: [{ label: `Jogos começados`, data: valoresDe(porAno, anos), backgroundColor: CORES[0], borderRadius: 4 }]
-        },
-        options: {
-            plugins: {
-                legend: { display: false },
-                tooltip: {
-                    callbacks: {
-                        afterLabel: function (item) {
-                            let nomes = [];
-                            for (let i = 0; i < MEUS_JOGOS.length; i++) {
-                                if (String(MEUS_JOGOS[i].ano) == item.label) {
-                                    nomes.push(MEUS_JOGOS[i].nome);
-                                }
-                            }
-                            return nomes.join(`, `);
-                        }
-                    }
-                }
-            },
-            scales: { y: { beginAtZero: true, ticks: { stepSize: 1 } } }
-        }
-    });
-}
-
 function carregarConta() {
     if (!sessao.robloxId) {
         div_conta_sem_id.innerHTML = htmlSemId();
@@ -402,7 +313,7 @@ function montarQuiz() {
 }
 
 function trocarAba(nome) {
-    let nomes = [`jornada`, `conta`, `quiz`];
+    let nomes = [`conta`, `quiz`];
     for (let i = 0; i < nomes.length; i++) {
         document.getElementById(`btn_aba_${nomes[i]}`).classList.remove(`ativa`);
         document.getElementById(`div_aba_${nomes[i]}`).classList.remove(`ativo`);
@@ -416,11 +327,9 @@ function montarTudo() {
         graficos[i].destroy();
     }
     graficos = [];
-    montarJornada();
     montarConta();
     montarQuiz();
 }
 
-montarJornada();
 carregarQuiz();
 carregarConta();

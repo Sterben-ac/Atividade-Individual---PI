@@ -116,7 +116,18 @@ function buscar(req, res) {
         });
 }
 
+function atualizar(req, res) {
+    let id = req.params.id;
+    if (!idValido(id)) {
+        res.status(400).json({ erro: `ID inválido` });
+        return;
+    }
+    robloxModel.esquecerUsuario(id);
+    res.json({ ok: true });
+}
+
 module.exports = {
+    atualizar,
     perfil,
     amigos,
     favoritos,
