@@ -36,21 +36,6 @@ function perfil(req, res) {
         });
 }
 
-function amigos(req, res) {
-    let id = req.params.id;
-    if (!idValido(id)) {
-        res.status(400).json({ erro: `ID inválido` });
-        return;
-    }
-    robloxModel.amigos(id)
-        .then(function (resultado) {
-            res.json(resultado);
-        })
-        .catch(function (erro) {
-            responderErro(res, erro);
-        });
-}
-
 function favoritos(req, res) {
     let id = req.params.id;
     if (!idValido(id)) {
@@ -129,7 +114,6 @@ function atualizar(req, res) {
 module.exports = {
     atualizar,
     perfil,
-    amigos,
     favoritos,
     emblemas,
     inventario,

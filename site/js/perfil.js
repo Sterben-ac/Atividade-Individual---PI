@@ -51,19 +51,6 @@ function htmlTopo(u) {
         `</div></div></section>`;
 }
 
-function htmlListaInsignias(u) {
-    if (u.insigniasRoblox.length == 0) {
-        return `<p class="texto-cinza">Nenhuma insígnia do Roblox.</p>`;
-    }
-    let html = `<ul class="lista-itens">`;
-    for (let i = 0; i < u.insigniasRoblox.length; i++) {
-        let ins = u.insigniasRoblox[i];
-        html += `<li><img src="${imagem(ins.imagem, `img/sterben-emblema.svg`)}" alt="">` +
-            `<div class="item-texto"><strong>${escapar(ins.nome)}</strong><span>${escapar(ins.descricao)}</span></div></li>`;
-    }
-    return `${html}</ul>`;
-}
-
 function htmlListaGrupos(u) {
     if (u.grupos.length == 0) {
         return `<p class="texto-cinza">Não participa de grupos.</p>`;
@@ -118,10 +105,9 @@ function mostrarPerfil(u) {
         `<div class="numero-card"><span class="valor" id="div_num_jogos">…</span><span class="rotulo">Último emblema</span><span class="detalhe" id="div_det_jogos">carregando</span></div>` +
         `</div>` +
         `<div class="duas-colunas">` +
-        `<section class="painel"><div class="painel-cabecalho"><h2>Insígnias do Roblox</h2><span>dadas pelo próprio Roblox</span></div>${htmlListaInsignias(u)}</section>` +
         `<section class="painel"><div class="painel-cabecalho"><h2>Grupos</h2><span>${u.grupos.length} mostrados</span></div>${htmlListaGrupos(u)}</section>` +
-        `</div>` +
-        `<section class="painel" style="margin-top: 20px;"><div class="painel-cabecalho"><h2>Nomes anteriores</h2><span>histórico de nomes de usuário</span></div>${nomesAntigos}</section>`;
+        `<section class="painel"><div class="painel-cabecalho"><h2>Nomes anteriores</h2><span>histórico de nomes de usuário</span></div>${nomesAntigos}</section>` +
+        `</div>`;
 
     document.title = `Sterben · ${u.apelido}`;
     carregarNumeros();

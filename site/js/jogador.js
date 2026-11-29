@@ -1,4 +1,6 @@
-function htmlResultado(j, mostrarComparar) {
+let resultadosBusca = [];
+
+function htmlResultado(j, mostrarComparar, botaoExtra) {
     let nomeMostrado = j.nome;
     if (j.apelido) {
         nomeMostrado = j.apelido;
@@ -18,6 +20,7 @@ function htmlResultado(j, mostrarComparar) {
         `<div class="resultado-acoes">` +
         `<a href="perfil.html?id=${j.id}" class="btn">Ver perfil</a>` +
         botaoComparar +
+        botaoExtra +
         `</div></div>`;
 }
 
@@ -79,6 +82,7 @@ function buscar(texto) {
     roblox.buscar(texto)
         .then(function (dados) {
             guardarBusca(texto);
+            resultadosBusca = dados.resultados;
             div_info_resultados.innerHTML = `${dados.resultados.length} encontrados`;
             let temId = false;
             if (sessao.robloxId) {
@@ -86,7 +90,11 @@ function buscar(texto) {
             }
             let html = ``;
             for (let i = 0; i < dados.resultados.length; i++) {
-                html += htmlResultado(dados.resultados[i], temId);
+                let botaoAdicionar = ``;
+                if (sessao.idUsuario) {
+                    botaoAdicionar = `<button class="btn-contorno" onclick="adicionarAmigo(${i})">Adicionar amigo</button>`;
+                }
+                html += htmlResultado(dados.resultados[i], temId, botaoAdicionar);
             }
             if (html == ``) {
                 html = `<p class="texto-cinza">Ninguém encontrado com esse nome.</p>`;
@@ -100,23 +108,65 @@ function buscar(texto) {
 
 function carregarSugestoes() {
     let caixa = div_lista_sugestoes;
-    if (!sessao.robloxId) {
-        caixa.innerHTML = `<p class="texto-cinza">Vincule seu ID do Roblox no Perfil para ver seus amigos aqui.</p>`;
+    if (!sessao.idUsuario) {
+        caixa.innerHTML = `<p class="texto-cinza">Entre na sua conta para salvar amigos aqui.</p>`;
         return;
     }
-    roblox.amigos(sessao.robloxId)
-        .then(function (dados) {
+    fetch(`/amigos/${sessao.idUsuario}`)
+        .then(function (resposta) {
+            if (!resposta.ok) {
+                throw new Error(`erro`);
+            }
+            return resposta.json();
+        })
+        .then(function (amigos) {
+            let temId = false;
+            if (sessao.robloxId) {
+                temId = true;
+            }
             let html = ``;
-            for (let i = 0; i < Math.min(6, dados.amigos.length); i++) {
-                html += htmlResultado(dados.amigos[i], true);
+            for (let i = 0; i < amigos.length; i++) {
+                let amigo = { id: amigos[i].robloxId, nome: amigos[i].nome, foto: amigos[i].foto };
+                let botaoRemover = `<button class="btn-contorno" onclick="removerAmigo('${amigo.id}')">Remover</button>`;
+                html += htmlResultado(amigo, temId, botaoRemover);
             }
             if (html == ``) {
-                html = `<p class="texto-cinza">Nenhum amigo para sugerir.</p>`;
+                html = `<p class="texto-cinza">Você ainda não salvou nenhum amigo. Busque um jogador e clique em "Adicionar amigo".</p>`;
             }
             caixa.innerHTML = html;
         })
         .catch(function (erro) {
-            caixa.innerHTML = `<p class="texto-cinza">Não foi possível carregar.</p>`;
+            caixa.innerHTML = `<p class="texto-cinza">Não foi possível carregar seus amigos.</p>`;
+        });
+}
+
+function adicionarAmigo(posicao) {
+    let j = resultadosBusca[posicao];
+    fetch(`/amigos/${sessao.idUsuario}`, {
+        method: `POST`,
+        headers: { 'Content-Type': `application/json` },
+        body: JSON.stringify({ robloxId: j.id, nome: j.nome, foto: j.foto || `` })
+    })
+        .then(function (resposta) {
+            if (resposta.status == 409) {
+                alert(`${j.nome} já está nos seus amigos.`);
+            } else if (!resposta.ok) {
+                alert(`Não foi possível adicionar.`);
+            }
+            carregarSugestoes();
+        })
+        .catch(function (erro) {
+            alert(`Não foi possível adicionar.`);
+        });
+}
+
+function removerAmigo(robloxId) {
+    fetch(`/amigos/${sessao.idUsuario}/${robloxId}`, { method: `DELETE` })
+        .then(function (resposta) {
+            carregarSugestoes();
+        })
+        .catch(function (erro) {
+            alert(`Não foi possível remover.`);
         });
 }
 

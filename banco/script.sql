@@ -34,6 +34,18 @@ constraint fkTentativaUsuario foreign key (fkUsuario) references usuario (idUsua
 constraint chkAcertos check (acertos between 0 and total)
 );
 
+-- 1:N → um usuário salva vários amigos do Roblox
+create table amigo (
+idAmigo int primary key auto_increment,
+robloxId varchar (20) not null,
+nome varchar (50),
+foto varchar (300),
+dtAdicionado datetime default current_timestamp,
+fkUsuario int,
+constraint fkAmigoUsuario foreign key (fkUsuario) references usuario (idUsuario),
+constraint unAmigo unique (fkUsuario, robloxId)
+);
+
 -- N:N → tentativa x pergunta (tabela associativa)
 create table resposta (
 fkTentativa int,

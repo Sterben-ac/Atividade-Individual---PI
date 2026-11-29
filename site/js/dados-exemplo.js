@@ -38,16 +38,6 @@ function criarEmblemasExemplo() {
     return lista;
 }
 
-function criarAmigosExemplo() {
-    let lista = [];
-    let nomes = [`Bacon_Ninja`, `NoobMestre`, `PizzaGuy2017`, `Sobrevivente_X`, `Tycoon_King`,
-        `DeathrunPro`, `Guest_666`, `LendaAntiga`, `Swordsman_02`, `OldRobloxFan`];
-    for (let i = 0; i < nomes.length; i++) {
-        lista.push({ id: 500 + i, nome: nomes[i], apelido: nomes[i].replace(`_`, ` `), foto: `img/baconpfp.jpg` });
-    }
-    return lista;
-}
-
 let DADOS_EXEMPLO = {
     usuario: {
         id: 388413545,
@@ -62,11 +52,6 @@ let DADOS_EXEMPLO = {
         amigos: 87,
         seguidores: 54,
         seguindo: 23,
-        insigniasRoblox: [
-            { nome: `Veteran`, descricao: `Membro há pelo menos um ano.`, imagem: `img/sterben-emblema.svg` },
-            { nome: `Friendship`, descricao: `Fez 20 amigos.`, imagem: `img/sterben-emblema.svg` },
-            { nome: `Homestead`, descricao: `Recebeu 100 visitas no próprio lugar.`, imagem: `img/sterben-emblema.svg` }
-        ],
         nomesAntigos: [`SterbenBR`, `Sterben_2017`],
         grupos: [
             { id: 1, nome: `Comunidade Ninja Assassin`, membros: 120000, cargo: `Membro` },
@@ -74,8 +59,6 @@ let DADOS_EXEMPLO = {
             { id: 3, nome: `Old Roblox Lovers`, membros: 8000, cargo: `Veterano` }
         ]
     },
-
-    amigos: { total: 87, amigos: criarAmigosExemplo() },
 
     favoritos: {
         jogos: [JOGOS_EXEMPLO[3], JOGOS_EXEMPLO[2], JOGOS_EXEMPLO[5], JOGOS_EXEMPLO[1], JOGOS_EXEMPLO[6], JOGOS_EXEMPLO[4]]

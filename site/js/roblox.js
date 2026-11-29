@@ -52,9 +52,6 @@ let roblox = {
     usuario: function (id) {
         return chamarApi(`/perfil/${id}`, `usuario`);
     },
-    amigos: function (id) {
-        return chamarApi(`/amigos/${id}`, `amigos`);
-    },
     favoritos: function (id) {
         return chamarApi(`/favoritos/${id}`, `favoritos`);
     },

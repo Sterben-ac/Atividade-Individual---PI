@@ -27,26 +27,27 @@ function htmlCardJogo(jogo, linhaExtra) {
 function carregarAmigos() {
     let caixa = div_lista_amigos;
 
-    roblox.amigos(idRoblox)
-        .then(function (dados) {
-            div_titulo_amigos.innerHTML = `Amigos (${formatarNumero(dados.total)})`;
-            link_ver_amigos.href = `https://www.roblox.com/users/${idRoblox}/friends`;
+    fetch(`/amigos/${sessao.idUsuario}`)
+        .then(function (resposta) {
+            if (!resposta.ok) {
+                throw new Error(`erro`);
+            }
+            return resposta.json();
+        })
+        .then(function (amigos) {
+            div_titulo_amigos.innerHTML = `Amigos (${amigos.length})`;
 
-            if (dados.amigos.length == 0) {
-                caixa.innerHTML = `<p class="texto-cinza" style="padding: 10px;">Nenhum amigo para mostrar (a lista pode estar privada).</p>`;
+            if (amigos.length == 0) {
+                caixa.innerHTML = `<p class="texto-cinza" style="padding: 10px;">Você ainda não salvou amigos. Adicione em "Buscar jogador".</p>`;
                 return;
             }
             let html = ``;
-            let quantidade = Math.min(dados.amigos.length, 9);
+            let quantidade = Math.min(amigos.length, 9);
             for (let i = 0; i < quantidade; i++) {
-                let amigo = dados.amigos[i];
-                let nomeMostrado = amigo.nome;
-                if (amigo.apelido) {
-                    nomeMostrado = amigo.apelido;
-                }
-                html += `<a class="amigo" href="perfil.html?id=${amigo.id}" title="Ver perfil de ${escapar(amigo.nome)}">` +
+                let amigo = amigos[i];
+                html += `<a class="amigo" href="perfil.html?id=${amigo.robloxId}" title="Ver perfil de ${escapar(amigo.nome)}">` +
                     `<img src="${imagem(amigo.foto, `img/baconpfp.jpg`)}" alt="${escapar(amigo.nome)}">` +
-                    `<p>${escapar(nomeMostrado)}</p>` +
+                    `<p>${escapar(amigo.nome)}</p>` +
                     `</a>`;
             }
             caixa.innerHTML = html;

@@ -188,20 +188,14 @@ async function perfil(id) {
         tentar(`https://friends.roblox.com/v1/users/${id}/friends/count`, { count: null }),
         tentar(`https://friends.roblox.com/v1/users/${id}/followers/count`, { count: null }),
         tentar(`https://friends.roblox.com/v1/users/${id}/followings/count`, { count: null }),
-        tentar(`https://accountinformation.roblox.com/v1/users/${id}/roblox-badges`, []),
         tentar(`https://users.roblox.com/v1/users/${id}/username-history?limit=50&sortOrder=Desc`, { data: [] }),
         tentar(`https://groups.roblox.com/v2/users/${id}/groups/roles`, { data: [] })
     ]);
     let rosto = respostas[0];
     let corpo = respostas[1];
-    let insignias = respostas[5];
-    let nomes = respostas[6];
-    let grupos = respostas[7];
+    let nomes = respostas[5];
+    let grupos = respostas[6];
 
-    let listaInsignias = [];
-    for (let i = 0; i < insignias.length; i++) {
-        listaInsignias.push({ nome: insignias[i].name, descricao: insignias[i].description, imagem: insignias[i].imageUrl });
-    }
     let nomesAntigos = [];
     for (let i = 0; i < nomes.data.length; i++) {
         nomesAntigos.push(nomes.data[i].name);
@@ -225,47 +219,9 @@ async function perfil(id) {
         amigos: respostas[2].count,
         seguidores: respostas[3].count,
         seguindo: respostas[4].count,
-        insigniasRoblox: listaInsignias,
         nomesAntigos: nomesAntigos,
         grupos: listaGrupos
     };
-}
-
-async function amigos(id) {
-    let ids = [];
-    let achados = await tentar(`https://friends.roblox.com/v1/users/${id}/friends/find?userSort=FriendScore&limit=50`, null);
-    if (achados && achados.PageItems) {
-        for (let i = 0; i < achados.PageItems.length; i++) {
-            ids.push(achados.PageItems[i].id);
-        }
-    } else {
-        let antigo = await pedirRoblox(`https://friends.roblox.com/v1/users/${id}/friends`);
-        for (let i = 0; i < antigo.data.length; i++) {
-            ids.push(antigo.data[i].id);
-        }
-    }
-    let total = await tentar(`https://friends.roblox.com/v1/users/${id}/friends/count`, { count: ids.length });
-    ids = ids.slice(0, 18);
-
-    let nomes = await tentar(`https://users.roblox.com/v1/users`, { data: [] }, { userIds: ids, excludeBannedUsers: false });
-    let fotos = await buscarImagens(`users/avatar-headshot`, ids, `150x150`, `userIds`);
-
-    let lista = [];
-    for (let i = 0; i < ids.length; i++) {
-        let info = {};
-        for (let j = 0; j < nomes.data.length; j++) {
-            if (nomes.data[j].id == ids[i]) {
-                info = nomes.data[j];
-            }
-        }
-        lista.push({
-            id: ids[i],
-            nome: info.name || `ID ${ids[i]}`,
-            apelido: info.displayName || info.name || ``,
-            foto: fotos[ids[i]] || null
-        });
-    }
-    return { total: total.count, amigos: lista };
 }
 
 async function favoritos(id) {
@@ -622,7 +578,6 @@ async function buscar(texto) {
 
 module.exports = {
     perfil,
-    amigos,
     favoritos,
     emblemas,
     inventario,
