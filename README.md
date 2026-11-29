@@ -42,7 +42,8 @@ Jogo Roblox desde **2017**. O jogo foi uma das partes mais aguardadas do meu dia
 - [x] 🏅 Consulta de dados públicos do jogador (emblemas e jogos)
 - [x] 🕹️ Linha do tempo da trajetória na plataforma
 - [x] ❓ Quiz sobre o Roblox, com as tentativas salvas no banco
-- [x] 📊 Dashboard com indicadores (emblemas por ano, jogos com mais conquistas, primeiro jogo registrado e desempenho no quiz)
+- [x] 👥 Amigos salvos no banco (adicionar e remover em Buscar jogador)
+- [x] 📊 Dashboard com duas abas: conta Roblox (emblemas por ano, jogos com mais emblemas e raridade) e desempenho no quiz
 
 ## 🟥 Tecnologias
 
@@ -91,7 +92,7 @@ Desde março de 2026, o Roblox só entrega a lista de emblemas e o inventário d
 
 ```
 api/        servidor Node.js com Express (como no Web Data Viz): app.js liga o servidor;
-            src/routes, src/controllers e src/models cuidam de usuários, quiz e Roblox;
+            src/routes, src/controllers e src/models cuidam de usuários, quiz, amigos e Roblox;
             src/database/config.js faz a conexão com o MySQL
 banco/      script.sql com as tabelas e as perguntas do quiz
 site/       páginas (HTML), estilos (css/), scripts (js/) e imagens (img/)
@@ -103,14 +104,14 @@ docs/       documentação e diário de prompts
 | Página | O que mostra |
 |:--|:--|
 | `index.html` | Cadastro e login |
-| `inicio.html` | Saudação, amigos, jogados recentemente (pelos emblemas) e favoritos |
+| `inicio.html` | Saudação, amigos salvos, jogados recentemente (pelos emblemas) e favoritos |
 | `historia.html` | Minha história no Roblox |
 | `jogos.html` | Jogos que me marcaram |
 | `perfil.html` | Perfil do Roblox (o meu ou de outro jogador com `?id=`) |
-| `jogador.html` | Buscar jogador e comparar contas |
+| `jogador.html` | Buscar jogador, comparar contas e salvar amigos |
 | `emblemas.html` | Linha do tempo, emblemas por jogo e os mais raros |
 | `inventario.html` | Resumo do inventário, visual atual, roupas salvas e últimos itens |
-| `dashboard.html` | Indicadores da jornada, da conta e do quiz (Chart.js) |
+| `dashboard.html` | Indicadores da conta Roblox e do quiz (Chart.js) |
 | `quiz.html` / `minigame.html` | Quiz sobre Roblox e o minigame Obby Runner |
 
 
