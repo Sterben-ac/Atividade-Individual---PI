@@ -85,12 +85,6 @@ let DADOS_EXEMPLO = {
 
     inventario: {
         podeVer: true,
-        limitados: [
-            { id: 1, nome: `Domino Crown (exemplo)`, serial: null, rap: 4200000, precoOriginal: null, imagem: `img/jogo-padrao.svg` },
-            { id: 2, nome: `Bombastic Bandana (exemplo)`, serial: 312, rap: 15400, precoOriginal: 5000, imagem: `img/jogo-padrao.svg` },
-            { id: 3, nome: `Classic Fedora (exemplo)`, serial: null, rap: 3900, precoOriginal: 1000, imagem: `img/jogo-padrao.svg` },
-            { id: 4, nome: `Noob Attack Headphones (exemplo)`, serial: 1450, rap: 860, precoOriginal: 1200, imagem: `img/jogo-padrao.svg` }
-        ],
         visual: [
             { id: 11, nome: `Bacon Hair`, preco: 0, aVenda: false, limitado: false, tipo: 41, criador: `Roblox`, imagem: `img/baconpfp.jpg` },
             { id: 12, nome: `Camisa Sterben (exemplo)`, preco: 5, aVenda: true, limitado: false, tipo: 11, criador: `Sterben`, imagem: `img/jogo-padrao.svg` },
@@ -98,7 +92,6 @@ let DADOS_EXEMPLO = {
             { id: 14, nome: `Rosto clássico`, preco: null, aVenda: false, limitado: false, tipo: 18, criador: `Roblox`, imagem: `img/face.png` },
             { id: 15, nome: `Espada nas costas (exemplo)`, preco: 150, aVenda: true, limitado: false, tipo: 47, criador: `Loja Y`, imagem: `img/jogo-padrao.svg` }
         ],
-        rolimons: { valor: 4500000, rap: 4220460 },
         totalItens: 812,
         temMaisItens: false,
         totalPasses: 37,

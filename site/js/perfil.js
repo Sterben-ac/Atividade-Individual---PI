@@ -116,7 +116,6 @@ function mostrarPerfil(u) {
         `<div class="numero-card destaque"><span class="valor">${anosDesde(u.criado)} anos</span><span class="rotulo">de Roblox</span><span class="detalhe">desde ${new Date(u.criado).getFullYear()}</span></div>` +
         `<div class="numero-card"><span class="valor" id="div_num_emblemas">…</span><span class="rotulo">Emblemas</span><span class="detalhe" id="div_det_emblemas">carregando</span></div>` +
         `<div class="numero-card"><span class="valor" id="div_num_jogos">…</span><span class="rotulo">Último emblema</span><span class="detalhe" id="div_det_jogos">carregando</span></div>` +
-        `<div class="numero-card"><span class="valor robux" id="div_num_valor">…</span><span class="rotulo">Valor dos limitados (RAP)</span><span class="detalhe" id="div_det_valor">carregando</span></div>` +
         `</div>` +
         `<div class="duas-colunas">` +
         `<section class="painel"><div class="painel-cabecalho"><h2>Insígnias do Roblox</h2><span>dadas pelo próprio Roblox</span></div>${htmlListaInsignias(u)}</section>` +
@@ -143,32 +142,10 @@ function carregarNumeros() {
             } else {
                 div_det_jogos.innerHTML = ``;
             }
-            carregarValor();
         })
         .catch(function (erro) {
             div_num_emblemas.innerHTML = `—`;
             div_num_jogos.innerHTML = `—`;
-            carregarValor();
-        });
-}
-
-function carregarValor() {
-    roblox.inventario(idPerfil)
-        .then(function (inv) {
-            if (!inv.podeVer) {
-                div_num_valor.innerHTML = `privado`;
-                div_det_valor.innerHTML = `inventário escondido`;
-                return;
-            }
-            let total = 0;
-            for (let i = 0; i < inv.limitados.length; i++) {
-                total += inv.limitados[i].rap;
-            }
-            div_num_valor.innerHTML = numeroCurto(total);
-            div_det_valor.innerHTML = `${inv.limitados.length} itens limitados`;
-        })
-        .catch(function (erro) {
-            div_num_valor.innerHTML = `—`;
         });
 }
 

@@ -109,7 +109,7 @@ docs/       documentação e diário de prompts
 | `perfil.html` | Perfil do Roblox (o meu ou de outro jogador com `?id=`) |
 | `jogador.html` | Buscar jogador e comparar contas |
 | `emblemas.html` | Linha do tempo, emblemas por jogo e os mais raros |
-| `inventario.html` | Valor dos itens limitados (RAP) e custo do visual atual |
+| `inventario.html` | Resumo do inventário, visual atual, roupas salvas e últimos itens |
 | `dashboard.html` | Indicadores da jornada, da conta e do quiz (Chart.js) |
 | `quiz.html` / `minigame.html` | Quiz sobre Roblox e o minigame Obby Runner |
 

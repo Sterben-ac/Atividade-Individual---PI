@@ -474,52 +474,6 @@ async function inventario(id) {
         console.log(`  aviso: ${erro.message}`);
     }
 
-    let limitados = [];
-    let bloqueado = false;
-    let cursor = ``;
-    for (let p = 0; p < 10; p++) {
-        let url = `https://inventory.roblox.com/v1/users/${id}/assets/collectibles?limit=100&sortOrder=Desc`;
-        if (cursor) {
-            url += `&cursor=${cursor}`;
-        }
-        let pagina = await tentar(url, null);
-        if (pagina == null) {
-            bloqueado = true;
-            break;
-        }
-        limitados = limitados.concat(pagina.data);
-        cursor = pagina.nextPageCursor;
-        if (!cursor) {
-            break;
-        }
-    }
-    if (bloqueado && itens.length > 0) {
-        bloqueado = false;
-        let colecionaveis = [];
-        for (let i = 0; i < itens.length && colecionaveis.length < 150; i++) {
-            if (itens[i].assetDetails.collectibleDetails) {
-                colecionaveis.push(itens[i]);
-            }
-        }
-        let precos = await emLotes(colecionaveis, function (item) {
-            return tentar(`https://economy.roblox.com/v1/assets/${item.assetDetails.assetId}/resale-data`, null);
-        });
-        let nomes = await emLotes(colecionaveis, function (item) {
-            return pedirDetalhesItem(item.assetDetails.assetId);
-        });
-        limitados = [];
-        for (let i = 0; i < colecionaveis.length; i++) {
-            let assetId = Number(colecionaveis[i].assetDetails.assetId);
-            limitados.push({
-                assetId: assetId,
-                name: nomes[i] ? nomes[i].Name : `Item ${assetId}`,
-                serialNumber: colecionaveis[i].assetDetails.collectibleDetails.serialNumber || null,
-                recentAveragePrice: precos[i] ? precos[i].recentAveragePrice : 0,
-                originalPrice: null
-            });
-        }
-    }
-
     let avatar = await tentar(`https://avatar.roblox.com/v2/avatar/users/${id}/avatar`, null);
     let vestindo = await tentar(`https://avatar.roblox.com/v1/users/${id}/currently-wearing`, { assetIds: [] });
     let idsVisual = vestindo.assetIds.slice(0, 30);
@@ -545,9 +499,6 @@ async function inventario(id) {
     let corpo = await buscarImagens(`users/avatar`, [id], `420x420`, `userIds`);
 
     let idsImagens = [];
-    for (let i = 0; i < limitados.length; i++) {
-        idsImagens.push(limitados[i].assetId);
-    }
     for (let i = 0; i < idsVisual.length; i++) {
         idsImagens.push(idsVisual[i]);
     }
@@ -558,8 +509,6 @@ async function inventario(id) {
         idsImagens.push(Number(maisAntigo.assetDetails.assetId));
     }
     let imagens = await buscarImagens(`assets`, idsImagens, `150x150`, `assetIds`);
-
-    let rolimons = await tentar(`https://api.rolimons.com/players/v1/playerinfo/${id}`, null);
 
     function itemSimples(item, detalhe) {
         let assetId = Number(item.assetDetails.assetId);
@@ -580,18 +529,6 @@ async function inventario(id) {
     let listaUltimos = [];
     for (let i = 0; i < ultimos.length; i++) {
         listaUltimos.push(itemSimples(ultimos[i], detalhesUltimos[i]));
-    }
-    let listaLimitados = [];
-    for (let i = 0; i < limitados.length; i++) {
-        let item = limitados[i];
-        listaLimitados.push({
-            id: item.assetId,
-            nome: item.name,
-            serial: item.serialNumber,
-            rap: item.recentAveragePrice || 0,
-            precoOriginal: item.originalPrice,
-            imagem: imagens[item.assetId] || null
-        });
     }
     let listaVisual = [];
     for (let i = 0; i < idsVisual.length; i++) {
@@ -620,15 +557,10 @@ async function inventario(id) {
     for (let i = 0; i < listaRoupas.length; i++) {
         listaRoupasFinal.push({ id: listaRoupas[i].id, nome: listaRoupas[i].name, imagem: imagensRoupas[listaRoupas[i].id] || null });
     }
-    let valorRolimons = null;
-    if (rolimons && rolimons.success !== false) {
-        valorRolimons = { valor: rolimons.value, rap: rolimons.rap };
-    }
 
     return {
         podeVer: itens.length > 0 || !motivoBloqueio,
         motivoBloqueio: motivoBloqueio,
-        bloqueado: bloqueado,
         totalItens: itens.length,
         temMaisItens: temMaisItens,
         totalPasses: passes ? passes.itens.length : null,
@@ -636,7 +568,6 @@ async function inventario(id) {
         porAno: porAno,
         ultimos: listaUltimos,
         maisAntigo: maisAntigo ? itemSimples(maisAntigo, detalhesUltimos[ultimos.length]) : null,
-        limitados: listaLimitados,
         visual: listaVisual,
         avatar: {
             imagem: corpo[id] || null,
@@ -645,8 +576,7 @@ async function inventario(id) {
             escala: avatar ? avatar.scales : null,
             emotes: emotes
         },
-        roupas: listaRoupasFinal,
-        rolimons: valorRolimons
+        roupas: listaRoupasFinal
     };
 }
 

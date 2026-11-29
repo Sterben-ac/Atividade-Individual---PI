@@ -1,8 +1,5 @@
 let idInventario = pegarIdRoblox();
 
-let limitados = [];
-let ordemTabela = { coluna: `rap`, crescente: false };
-
 function maiorChave(objeto) {
     let maior = null;
     for (let chave in objeto) {
@@ -60,7 +57,7 @@ function htmlItemCard(item, linha) {
         `</a>`;
 }
 
-function htmlVisaoGeral(dados, totalRap, custoVisual) {
+function htmlVisaoGeral(dados, custoVisual) {
     if (dados.totalItens == 0) {
         let motivo = `O inventário está vazio ou privado.`;
         if (dados.motivoBloqueio) {
@@ -109,7 +106,6 @@ function htmlVisaoGeral(dados, totalRap, custoVisual) {
 
     return `<div class="grade-numeros">` +
         `<div class="numero-card destaque"><span class="valor">${formatarNumero(dados.totalItens)}${mais}</span><span class="rotulo">Itens no inventário</span><span class="detalhe">${passes}</span></div>` +
-        `<div class="numero-card"><span class="valor robux">${numeroCurto(totalRap)}</span><span class="rotulo">Valor dos limitados (RAP)</span><span class="detalhe">${limitados.length} itens limitados</span></div>` +
         `<div class="numero-card"><span class="valor robux">${formatarNumero(custoVisual)}</span><span class="rotulo">Custo do visual atual</span><span class="detalhe">itens à venda na loja</span></div>` +
         `<div class="numero-card">${cardDesde}</div>` +
         `</div>` +
@@ -238,134 +234,8 @@ function htmlUltimos(dados) {
         `<div class="grade-itens">${html}</div></section>`;
 }
 
-function htmlLimitados(dados, totalRap) {
-    let maisValioso = null;
-    for (let i = 0; i < limitados.length; i++) {
-        if (maisValioso == null || limitados[i].rap > maisValioso.rap) {
-            maisValioso = limitados[i];
-        }
-    }
-
-    let cardRolimons = `<div class="numero-card"><span class="valor">—</span><span class="rotulo">Value (Rolimons)</span><span class="detalhe">conta não encontrada no Rolimons</span></div>`;
-    if (dados.rolimons) {
-        cardRolimons = `<div class="numero-card"><span class="valor robux">${numeroCurto(dados.rolimons.valor)}</span><span class="rotulo">Value (Rolimons)</span><span class="detalhe">estimativa da comunidade</span></div>`;
-    }
-
-    let valorMaisValioso = `—`;
-    let nomeMaisValioso = `nenhum limitado`;
-    if (maisValioso) {
-        valorMaisValioso = `<span class="robux">${numeroCurto(maisValioso.rap)}</span>`;
-        nomeMaisValioso = escapar(maisValioso.nome);
-    }
-
-    return `<div class="grade-numeros">` +
-        `<div class="numero-card destaque"><span class="valor robux">${numeroCurto(totalRap)}</span><span class="rotulo">Valor dos limitados (RAP)</span><span class="detalhe">${formatarNumero(totalRap)} Robux</span></div>` +
-        cardRolimons +
-        `<div class="numero-card"><span class="valor">${valorMaisValioso}</span><span class="rotulo">Item mais valioso</span><span class="detalhe">${nomeMaisValioso}</span></div>` +
-        `<div class="numero-card"><span class="valor">${limitados.length}</span><span class="rotulo">Itens limitados</span><span class="detalhe">podem ser trocados e revendidos</span></div>` +
-        `</div>` +
-        `<section class="painel"><div class="painel-cabecalho"><h2>Itens limitados</h2><span>clique no título da coluna para ordenar</span></div>` +
-        `<div id="div_tabela_limitados"></div></section>`;
-}
-
-function lucro(item) {
-    if (!item.precoOriginal) {
-        return null;
-    }
-    return item.rap - item.precoOriginal;
-}
-
-function valorDaColuna(item, coluna) {
-    let valor = item[coluna];
-    if (coluna == `lucro`) {
-        valor = lucro(item);
-    }
-    if (valor == null) {
-        valor = -Infinity;
-    }
-    return valor;
-}
-
-function htmlTabelaLimitados() {
-    let lista = limitados.slice();
-    let c = ordemTabela.coluna;
-    lista.sort(function (a, b) {
-        if (c == `nome`) {
-            if (ordemTabela.crescente) {
-                return a.nome.localeCompare(b.nome);
-            }
-            return b.nome.localeCompare(a.nome);
-        }
-        if (ordemTabela.crescente) {
-            return valorDaColuna(a, c) - valorDaColuna(b, c);
-        }
-        return valorDaColuna(b, c) - valorDaColuna(a, c);
-    });
-
-    let linhas = ``;
-    for (let i = 0; i < lista.length; i++) {
-        let item = lista[i];
-        let ganho = lucro(item);
-        let celulaGanho = `<span class="texto-cinza">—</span>`;
-        if (ganho != null) {
-            let porcento = Math.round(ganho / item.precoOriginal * 100);
-            if (ganho >= 0) {
-                celulaGanho = `<span class="positivo">+${formatarNumero(ganho)} (+${porcento}%)</span>`;
-            } else {
-                celulaGanho = `<span class="negativo">${formatarNumero(ganho)} (${porcento}%)</span>`;
-            }
-        }
-        let serial = `<span class="texto-cinza">—</span>`;
-        if (item.serial) {
-            serial = `#${formatarNumero(item.serial)}`;
-        }
-        let precoOriginal = `<span class="texto-cinza">—</span>`;
-        if (item.precoOriginal) {
-            precoOriginal = formatarNumero(item.precoOriginal);
-        }
-        linhas += `<tr>` +
-            `<td><img src="${imagem(item.imagem, `img/jogo-padrao.svg`)}" alt="" loading="lazy"></td>` +
-            `<td><a href="https://www.roblox.com/catalog/${item.id}" target="_blank" style="color: inherit;">${escapar(item.nome)}</a></td>` +
-            `<td class="num">${serial}</td>` +
-            `<td class="num"><span class="robux">${formatarNumero(item.rap)}</span></td>` +
-            `<td class="num">${precoOriginal}</td>` +
-            `<td class="num">${celulaGanho}</td>` +
-            `</tr>`;
-    }
-
-    return `<table class="tabela"><thead><tr>` +
-        `<th></th>${htmlTitulo(`nome`, `Item`, ``)}${htmlTitulo(`serial`, `Serial`, `num`)}${htmlTitulo(`rap`, `RAP`, `num`)}` +
-        `${htmlTitulo(`precoOriginal`, `Preço original`, `num`)}${htmlTitulo(`lucro`, `Valorização`, `num`)}` +
-        `</tr></thead><tbody>${linhas}</tbody></table>`;
-}
-
-function htmlTitulo(coluna, texto, classe) {
-    let seta = ``;
-    if (ordemTabela.coluna == coluna) {
-        if (ordemTabela.crescente) {
-            seta = ` ▲`;
-        } else {
-            seta = ` ▼`;
-        }
-    }
-    return `<th class="${classe}" onclick="ordenarPor('${coluna}')" style="cursor: pointer;">${texto}${seta}</th>`;
-}
-
-function ordenarPor(coluna) {
-    if (ordemTabela.coluna == coluna) {
-        ordemTabela.crescente = !ordemTabela.crescente;
-    } else {
-        ordemTabela = { coluna: coluna, crescente: coluna == `nome` };
-    }
-    desenharTabela();
-}
-
-function desenharTabela() {
-    div_tabela_limitados.innerHTML = htmlTabelaLimitados();
-}
-
 function trocarAba(nome) {
-    let nomes = [`geral`, `avatar`, `ultimos`, `limitados`];
+    let nomes = [`geral`, `avatar`, `ultimos`];
     for (let i = 0; i < nomes.length; i++) {
         document.getElementById(`btn_aba_${nomes[i]}`).classList.remove(`ativa`);
         document.getElementById(`div_aba_${nomes[i]}`).classList.remove(`ativo`);
@@ -401,11 +271,6 @@ function carregarInventario() {
 }
 
 function mostrarInventario(dados) {
-    limitados = dados.limitados;
-    let totalRap = 0;
-    for (let i = 0; i < limitados.length; i++) {
-        totalRap += limitados[i].rap;
-    }
     let visual = montarVisual(dados.visual);
 
     let aviso = ``;
@@ -418,20 +283,10 @@ function mostrarInventario(dados) {
         `<button class="aba ativa" id="btn_aba_geral" onclick="trocarAba('geral')">Visão geral</button>` +
         `<button class="aba" id="btn_aba_avatar" onclick="trocarAba('avatar')">Avatar e roupas</button>` +
         `<button class="aba" id="btn_aba_ultimos" onclick="trocarAba('ultimos')">Últimos itens</button>` +
-        `<button class="aba" id="btn_aba_limitados" onclick="trocarAba('limitados')">Limitados</button>` +
         `</div>` +
-        `<div class="conteudo-aba ativo" id="div_aba_geral">${htmlVisaoGeral(dados, totalRap, visual.total)}</div>` +
+        `<div class="conteudo-aba ativo" id="div_aba_geral">${htmlVisaoGeral(dados, visual.total)}</div>` +
         `<div class="conteudo-aba" id="div_aba_avatar">${htmlAvatar(dados, visual.html)}</div>` +
-        `<div class="conteudo-aba" id="div_aba_ultimos">${htmlUltimos(dados)}</div>` +
-        `<div class="conteudo-aba" id="div_aba_limitados">${htmlLimitados(dados, totalRap)}</div>`;
-
-    if (dados.bloqueado) {
-        div_tabela_limitados.innerHTML = `<p class="texto-cinza">O Roblox não liberou a lista de itens limitados.</p>`;
-    } else if (limitados.length == 0) {
-        div_tabela_limitados.innerHTML = `<p class="texto-cinza">Nenhum item limitado. Normal: a maioria dos jogadores não tem!</p>`;
-    } else {
-        desenharTabela();
-    }
+        `<div class="conteudo-aba" id="div_aba_ultimos">${htmlUltimos(dados)}</div>`;
 }
 
 carregarInventario();

@@ -141,22 +141,7 @@ function resumoJogador(id) {
                     resumo.maisRaro = r;
                 }
             }
-
-            return roblox.inventario(id)
-                .then(function (inv) {
-                    resumo.rap = null;
-                    if (inv.podeVer) {
-                        resumo.rap = 0;
-                        for (let i = 0; i < inv.limitados.length; i++) {
-                            resumo.rap += inv.limitados[i].rap;
-                        }
-                    }
-                    return resumo;
-                })
-                .catch(function () {
-                    resumo.rap = null;
-                    return resumo;
-                });
+            return resumo;
         });
 }
 
@@ -200,8 +185,7 @@ function mostrarComparacao(eu, outro) {
         [`Amigos`, eu.amigos, outro.amigos, false, false],
         [`Seguidores`, eu.seguidores, outro.seguidores, false, false],
         [`Emblemas`, eu.emblemas, outro.emblemas, false, false],
-        [`Emblema mais raro (recentes)`, eu.maisRaro, outro.maisRaro, true, true],
-        [`Valor dos limitados (RAP)`, eu.rap, outro.rap, false, false]
+        [`Emblema mais raro (recentes)`, eu.maisRaro, outro.maisRaro, true, true]
     ];
 
     let pontosEu = 0;
