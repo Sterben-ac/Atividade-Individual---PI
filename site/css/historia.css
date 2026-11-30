@@ -35,6 +35,11 @@
     color: var(--texto-menu);
     font-size: 20px;
 }
+.imagem-abertura {
+    width: 100%;
+    border: 1px solid var(--linha);
+    border-radius: 6px;
+}
 
 .espaco-imagem.alto {
     min-height: 340px;
@@ -168,4 +173,15 @@
     .abertura h1 {
         font-size: 34px;
     }
+}
+
+.bloco figure img {
+    min-height: 0;
+}
+
+.legenda {
+    margin-top: 8px;
+    color: var(--cinza);
+    font-size: 14px;
+    text-align: center;
 }
