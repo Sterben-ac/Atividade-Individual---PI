@@ -44,8 +44,7 @@ let linksMenu = [
     { pagina: `jogador`, href: `jogador.html`, texto: `Buscar jogador`, icone: `buscar` },
     { pagina: `emblemas`, href: `emblemas.html`, texto: `Emblemas`, icone: `emblemas` },
     { pagina: `inventario`, href: `inventario.html`, texto: `Inventário`, icone: `inventario` },
-    { pagina: `quiz`, href: `quiz.html`, texto: `Quiz`, icone: `quiz` },
-    { pagina: `minigame`, href: `minigame.html`, texto: `Minigame`, icone: `minigame` }
+    { pagina: `quiz`, href: `quiz.html`, texto: `Quiz`, icone: `quiz` }
 ];
 
 function montarLayout() {

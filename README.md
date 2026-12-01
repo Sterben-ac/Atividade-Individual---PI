@@ -112,7 +112,7 @@ docs/       documentação e diário de prompts
 | `emblemas.html` | Linha do tempo, emblemas por jogo e os mais raros |
 | `inventario.html` | Resumo do inventário, visual atual, roupas salvas e últimos itens |
 | `dashboard.html` | Indicadores da conta Roblox e do quiz (Chart.js) |
-| `quiz.html` / `minigame.html` | Quiz sobre Roblox e o minigame Obby Runner |
+| `quiz.html` | Quiz sobre Roblox |
 
 
 
