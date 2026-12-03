@@ -43,10 +43,11 @@ let MEUS_JOGOS = [
         genero: `Sobrevivência`,
         ano: 2017,
         nota: 8,
-        imagem: `img/jogos/natural_disaster_survival.jpg`,
+        imagem: `img/jogos/survive_the_disasters.jpg`,
         sugestaoImagem: `Print de um desastre acontecendo no mapa`,
         resumo: `Um clássico que virou kit e ajudou a nascer vários outros jogos.`,
         texto: [
+            `Foi um dos primeiros jogos que eu joguei no Roblox.`,
             `Criado pela AkikoDev, é um dos jogos mais clássicos do Roblox. O que eu acho mais bonito na história dele é que a criadora transformou o jogo em um kit e liberou o código, permitindo que outras pessoas o usassem como base para criar as suas próprias versões.`,
             `Isso deu origem a vários jogos populares da época. Com o tempo, muita gente pode ter perdido o interesse, mas os jovens desenvolvedores que ela ajudou, inclusive auxiliando nos projetos deles, nunca vão esquecer.`
         ]
@@ -74,6 +75,44 @@ let MEUS_JOGOS = [
         resumo: `Um jogador controla as armadilhas; todos os outros tentam sobreviver.`,
         texto: [
             `Uma corrida da morte: um jogador controla as armadilhas e todos os outros precisam atravessar o mapa sem morrer. É simples e muito bom, e eu gostava bastante.`
+        ]
+    },
+    {
+        nome: `Super Bomb Survival`,
+        genero: `Sobrevivência`,
+        ano: 2017,
+        nota: 8,
+        imagem: `img/jogos/superbombsurvival.jpg`,
+        sugestaoImagem: `Print do mapa se despedaçando no meio das explosões`,
+        resumo: `Tão caótico quanto divertido: explosões por todo lado e o mapa caindo aos pedaços.`,
+        texto: [
+            `Eu achava esse jogo tão caótico quanto divertido. Eram muitas explosões ao mesmo tempo, e o mapa ia caindo e se despedaçando enquanto todo mundo tentava sobreviver.`
+        ]
+    },
+    {
+        nome: `Silent Assassin`,
+        genero: `Furtividade`,
+        ano: 2017,
+        nota: 8,
+        imagem: `img/jogos/silent_assasin.jpg`,
+        sugestaoImagem: `Print do assassino perseguindo o alvo`,
+        resumo: `Um assassino, um alvo e o resto do servidor defendendo com armas.`,
+        texto: [
+            `A cada rodada, um jogador aleatório virava o assassino, outro virava o alvo, e todo o resto eram defensores com armas, tentando proteger o alvo.`,
+            `Eu gostava porque era claramente inspirado em Assassin's Creed e porque o jogo em si era muito autêntico. Nunca vi outro parecido.`
+        ]
+    },
+    {
+        nome: `Epic Minigames`,
+        genero: `Minigames`,
+        ano: 2017,
+        nota: 8,
+        imagem: `img/jogos/epic_minigames.jpg`,
+        sugestaoImagem: `Print de um dos minigames ou dos seus cosméticos`,
+        resumo: `Minigames muito variados, um atrás do outro, e muitos cosméticos para colecionar.`,
+        texto: [
+            `Eram minigames muito variados, sorteados um atrás do outro, e a graça estava justamente em nunca saber qual viria.`,
+            `Também era divertido pelos cosméticos que dava para conseguir, como itens e títulos de jogador.`
         ]
     }
 ];
