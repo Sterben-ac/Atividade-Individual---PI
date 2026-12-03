@@ -120,29 +120,6 @@ function montarConta() {
         acumulado.push(soma);
     }
 
-    let faixas = { 'Impossível (<1%)': 0, 'Insano (1–5%)': 0, 'Extremo (5–10%)': 0, 'Difícil (10–20%)': 0, 'Mais fáceis (20%+)': 0 };
-    let raros = 0;
-    for (let i = 0; i < emblemas.length; i++) {
-        let r = emblemas[i].raridade;
-        if (r == null) {
-            continue;
-        }
-        if (r < 1) {
-            faixas[`Impossível (<1%)`]++;
-        } else if (r < 5) {
-            faixas[`Insano (1–5%)`]++;
-        } else if (r < 10) {
-            faixas[`Extremo (5–10%)`]++;
-        } else if (r < 20) {
-            faixas[`Difícil (10–20%)`]++;
-        } else {
-            faixas[`Mais fáceis (20%+)`]++;
-        }
-        if (r < 5) {
-            raros++;
-        }
-    }
-
     let porJogo = contar(jogosEmblemas);
     let idsJogos = nomesDe(porJogo);
     idsJogos.sort(function (a, b) {
@@ -163,27 +140,18 @@ function montarConta() {
         }
     }
     let mediaPorAno = emblemas.length / Math.max(anos.length, 1);
+    let mediaPorJogo = emblemas.length / Math.max(idsJogos.length, 1);
 
     div_numeros_conta.innerHTML =
-        cardNumero(formatarNumero(emblemas.length), `Emblemas`, `em ${idsJogos.length} jogos`, true) +
+        cardNumero(formatarNumero(emblemas.length), `Emblemas`, `conquistados desde ${anos[0]}`, true) +
         cardNumero(mediaPorAno.toLocaleString(`pt-BR`, { maximumFractionDigits: 1 }), `Emblemas por ano`, `média desde ${anos[0]}`) +
         cardNumero(anoMaisAtivo, `Ano mais ativo`, `${porAno[anoMaisAtivo]} emblemas`) +
-        cardNumero(`${Math.round(raros / Math.max(emblemas.length, 1) * 100)}%`, `Emblemas raros`, `${raros} com menos de 5% de conquista`);
+        cardNumero(formatarNumero(idsJogos.length), `Jogos diferentes`, `média de ${mediaPorJogo.toLocaleString(`pt-BR`, { maximumFractionDigits: 1 })} emblemas por jogo`);
 
     criarGrafico(`canvas_grafico_emblemas_ano`, {
         type: `bar`,
         data: { labels: anos, datasets: [{ label: `Emblemas`, data: valoresDe(porAno, anos), backgroundColor: CORES[0], borderRadius: 4 }] },
         options: { plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true } } }
-    });
-
-    let nomesFaixas = nomesDe(faixas);
-    criarGrafico(`canvas_grafico_raridade`, {
-        type: `doughnut`,
-        data: {
-            labels: nomesFaixas,
-            datasets: [{ data: valoresDe(faixas, nomesFaixas), backgroundColor: [`#FFB020`, `#B86BFF`, `#3FA9FF`, `#2EB872`, `#A0A4AD`], borderColor: corCss(`--caixa`), borderWidth: 3 }]
-        },
-        options: { plugins: { legend: { position: `right` } } }
     });
 
     criarGrafico(`canvas_grafico_top_jogos`, {

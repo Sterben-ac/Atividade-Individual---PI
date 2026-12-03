@@ -43,7 +43,7 @@ Jogo Roblox desde **2017**. O jogo foi uma das partes mais aguardadas do meu dia
 - [x] 🕹️ Linha do tempo da trajetória na plataforma
 - [x] ❓ Quiz sobre o Roblox, com as tentativas salvas no banco
 - [x] 👥 Amigos salvos no banco (adicionar e remover em Buscar jogador)
-- [x] 📊 Dashboard com duas abas: conta Roblox (emblemas por ano, jogos com mais emblemas e raridade) e desempenho no quiz
+- [x] 📊 Dashboard com duas abas: conta Roblox (emblemas por ano, emblemas acumulados e jogos com mais emblemas) e desempenho no quiz
 
 ## 🟥 Tecnologias
 
@@ -112,7 +112,7 @@ docs/       documentação e diário de prompts
 | `emblemas.html` | Linha do tempo, emblemas por jogo e os mais raros |
 | `inventario.html` | Resumo do inventário, visual atual, roupas salvas e últimos itens |
 | `dashboard.html` | Indicadores da conta Roblox e do quiz (Chart.js) |
-| `quiz.html` | Quiz sobre Roblox |
+| `quiz.html` / `minigame.html` | Quiz sobre Roblox e o minigame Obby Runner |
 
 
 

@@ -183,24 +183,13 @@ function resumoJogador(id) {
         })
         .then(function (e) {
             resumo.emblemas = e.total;
-
-            resumo.maisRaro = null;
-            for (let i = 0; i < e.emblemas.length; i++) {
-                let r = e.emblemas[i].raridade;
-                if (r != null && (resumo.maisRaro == null || r < resumo.maisRaro)) {
-                    resumo.maisRaro = r;
-                }
-            }
             return resumo;
         });
 }
 
-function mostrarValor(valor, ehPorcentagem) {
+function mostrarValor(valor) {
     if (valor == null) {
         return `<span class="texto-cinza">—</span>`;
-    }
-    if (ehPorcentagem) {
-        return formatarPorcentagem(valor);
     }
     return numeroCurto(valor);
 }
@@ -231,11 +220,10 @@ function comparar(idOutro) {
 
 function mostrarComparacao(eu, outro) {
     let linhas = [
-        [`Anos de Roblox`, eu.anos, outro.anos, false, false],
-        [`Amigos`, eu.amigos, outro.amigos, false, false],
-        [`Seguidores`, eu.seguidores, outro.seguidores, false, false],
-        [`Emblemas`, eu.emblemas, outro.emblemas, false, false],
-        [`Emblema mais raro (recentes)`, eu.maisRaro, outro.maisRaro, true, true]
+        [`Anos de Roblox`, eu.anos, outro.anos],
+        [`Amigos`, eu.amigos, outro.amigos],
+        [`Seguidores`, eu.seguidores, outro.seguidores],
+        [`Emblemas`, eu.emblemas, outro.emblemas]
     ];
 
     let pontosEu = 0;
@@ -245,17 +233,11 @@ function mostrarComparacao(eu, outro) {
         let rotulo = linhas[i][0];
         let a = linhas[i][1];
         let b = linhas[i][2];
-        let menorMelhor = linhas[i][3];
-        let ehPorcentagem = linhas[i][4];
 
         let venceA = false;
         let venceB = false;
         if (a != null && b != null && a != b) {
-            if (menorMelhor) {
-                venceA = a < b;
-            } else {
-                venceA = a > b;
-            }
+            venceA = a > b;
             venceB = !venceA;
         }
         let classeA = ``;
@@ -270,9 +252,9 @@ function mostrarComparacao(eu, outro) {
         }
 
         html += `<tr>` +
-            `<td class="${classeA}">${mostrarValor(a, ehPorcentagem)}</td>` +
+            `<td class="${classeA}">${mostrarValor(a)}</td>` +
             `<td class="rotulo-comparar">${rotulo}</td>` +
-            `<td class="${classeB}">${mostrarValor(b, ehPorcentagem)}</td>` +
+            `<td class="${classeB}">${mostrarValor(b)}</td>` +
             `</tr>`;
     }
 
