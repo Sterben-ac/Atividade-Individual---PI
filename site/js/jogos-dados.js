@@ -53,6 +53,18 @@ let MEUS_JOGOS = [
         ]
     },
     {
+        nome: `Natural Disaster Survival`,
+        genero: `Sobrevivência`,
+        ano: 2017,
+        nota: 8,
+        imagem: `img/jogos/natural_disaster_survival.jpg`,
+        sugestaoImagem: `Print da ilha durante um desastre`,
+        resumo: `Sobreviver aos desastres naturais numa ilha, rodada após rodada.`,
+        texto: [
+            `Criado pelo Stickmasterluke, é outro clássico de desastres do Roblox: a cada rodada, os jogadores vão para um mapa na ilha e precisam sobreviver ao desastre sorteado, como terremoto, inundação ou tornado.`
+        ]
+    },
+    {
         nome: `Something Evil Will Happen`,
         genero: `Sobrevivência`,
         ano: 2019,
