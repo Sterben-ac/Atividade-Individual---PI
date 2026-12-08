@@ -1,9 +1,16 @@
-# chave secreta da API do Roblox: nunca enviar para o GitHub
-api/chave-roblox.txt
+# vale para as duas versões (versao-facil e versao-original)
+
+# dependências instaladas pelo npm install
 node_modules/
 
-# arquivo com a chave secreta (copie o .env.exemplo)
-api/.env
+# arquivo com as senhas e a chave secreta do Roblox (copie o .env.exemplo)
+.env
 
-# respostas do Roblox guardadas por 24 horas (gerado pelo servidor)
-api/cache.json
+# chave antiga do Roblox: nunca enviar para o GitHub
+chave-roblox.txt
+
+# respostas do Roblox guardadas pelo servidor
+cache.json
+
+# banco de dados SQLite da versão fácil (cada pessoa tem o seu)
+*.db
